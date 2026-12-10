@@ -1,6 +1,6 @@
 ---
 name: mobile-qa-release
-description: Prüft mobile Nutzerabläufe, Tastatur, Systemleisten, Kamera, Berechtigungen und Store-Releases für Android und iOS.
+description: Prüft mobile Nutzerabläufe, Tastatur, Systemleisten, Kamera, Berechtigungen, Speicherverbrauch und Store-Releases für Android und iOS.
 ---
 
 # Mobile App prüfen und zur Veröffentlichung vorbereiten
@@ -59,7 +59,15 @@ Punkte an, die zum Projekt und zum aktuellen Änderungsumfang passen.
 - Spiele den Review-Weg ab einer frischen Installation mit dem vorgesehenen Prüfkonto durch. Prüfe bei Bedarf Rollen, Beispieldaten, QR-Code, Hardware-Abhängigkeiten und Anleitungen für die Prüfer. Ein funktionierender Login genügt erst, wenn die zu prüfende Kernfunktion tatsächlich erreichbar ist.
 - Unterscheide Build, Upload zu TestFlight bzw. Play Internal Testing, Einreichung zum öffentlichen Store-Review und produktive Veröffentlichung. Benenne exakt, welchen Schritt die Automatisierung ausführt. Eine externe Einreichung oder Veröffentlichung erfolgt nur, wenn mein Auftrag sie umfasst.
 
-## 7. Ergebnis
+## 7. Arbeitsspeicher und lokal gespeicherte Daten
+
+- Wiederhole einen typischen Ablauf mit denselben Testdaten, etwa Kamera öffnen, Foto aufnehmen, Vorschau verwerfen und zum Formular zurückkehren. Miss nach dem Aufwärmen, während der Lastspitze und nach jeder Rückkehr zum selben Ruhezustand den Prozessspeicher, etwa mit Android Studio Memory Profiler oder Xcode Instruments. Halte Gerät, Build, Anzahl der Durchläufe und Messwerte fest.
+- Wenn der Ruhewert über mehrere Durchläufe weiter steigt, untersuche zurückgehaltene Objekte, Bildpuffer, Kamerasitzungen und Listener. Prüfe bei plattformübergreifenden Apps auch den nativen Speicher. Teste große Bilder auf einem speicherarmen Zielgerät auf Lastspitzen und Prozessabbrüche. Ein einzelner erhöhter Messwert reicht für die Diagnose eines Speicherlecks nicht aus.
+- Ermittle Größe und Anzahl temporärer Fotos, Vorschaubilder, Downloads, Logs, Caches und lokaler Datenbankeinträge vor und nach wiederholter Nutzung. Prüfe Abbruch, erfolgreichen Upload, Netzwerkfehler und App-Neustart. Verfolge auffälliges Wachstum bis zur erzeugenden Operation und prüfe die vorgesehene Bereinigung, Größenbegrenzung oder Logrotation.
+- Unterbrich einen Upload und starte die App neu. Prüfe, dass ausstehende Uploads und lokale Entwürfe erhalten bleiben, ein erneuter Versuch keine Duplikate erzeugt und entbehrliche Arbeitskopien nach bestätigtem Erfolg entfernt werden. Unterscheide bewusst gespeicherte Nutzerdaten von wiederherstellbaren Cache-Dateien.
+- Simuliere knappen Gerätespeicher oder einen fehlgeschlagenen Schreibvorgang in einer isolierten Testumgebung. Prüfe, ob die App den Fehler verständlich meldet, vorhandene Daten lesbar bleiben und der Vorgang nach Freigabe von Speicher erfolgreich wiederholt werden kann. Kontrolliere anschließend auf unvollständige Dateien und fälschlich als gespeichert markierte Einträge.
+
+## 8. Ergebnis
 
 Berichte knapp und konkret:
 
@@ -71,4 +79,4 @@ Berichte knapp und konkret:
 
 Aktueller Auftrag: $ARGUMENTS
 
-Ohne Zusatz: Untersuche das Projekt, priorisiere die drei größten konkreten Bedien- oder Review-Risiken und führe die verfügbaren Prüfungen aus.
+Ohne Zusatz: Untersuche das Projekt, priorisiere die drei größten konkreten Bedien-, Speicher- oder Review-Risiken und führe die verfügbaren Prüfungen aus.
